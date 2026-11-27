@@ -1,11 +1,15 @@
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import TaskItem from "./components/TaskItem.jsx";
 import Card from "./components/Card.jsx";
 import TaskList from "./components/TaskList.jsx";
 import Footer from "./components/Footer.jsx";
 import Button from "./components/Button.jsx";
+import Compteur from "./components/Compteur.jsx";
 
 function App() {
+  const [theme, setTheme] = useState("light");
+
   const tasks = [
     {
       id: "1",
@@ -18,44 +22,37 @@ function App() {
   ];
   const remaining = tasks.filter((t) => !t.done).length;
 
+  function toggleTheme() {
+    setTheme((t) => (t === "light" ? "dark" : "light"));
+  }
+
   return (
-    <main className="app">
+    <main className={theme === "dark" ? "app dark" : "app"}>
       <Header title="TaskFlow" subtitle="Organisez vos journées" />
+
+      <Button variant="secondary" onClick={toggleTheme}>
+        {theme === "light" ? "Passer en mode sombre" : "Passer en mode clair"}
+      </Button>
 
       <Card title="Mes tâches">
         <TaskList tasks={tasks} />
         <ul className="task-list">
-          <TaskItem
-            title={tasks[0].title}
-            priority={tasks[0].priority}
-            done={tasks[0].done}
-          />
-          <TaskItem
-            title={tasks[1].title}
-            priority={tasks[1].priority}
-            done={tasks[1].done}
-          />
-          <TaskItem
-            title={tasks[2].title}
-            priority={tasks[2].priority}
-            done={tasks[2].done}
-          />
+          {tasks.map((t) => (
+            <TaskItem
+              key={t.id}
+              title={t.title}
+              priority={t.priority}
+              done={t.done}
+            />
+          ))}
         </ul>
       </Card>
 
       <Footer remaining={remaining} />
 
-      <div style={{ display: "flex", gap: ".5rem" }}>
-        <Button variant="primary" onClick={() => alert("Ajouter")}>
-          Ajouter
-        </Button>
-        <Button variant="secondary" onClick={() => alert("Modifier")}>
-          Modifier
-        </Button>
-        <Button variant="danger" onClick={() => alert("Supprimer")}>
-          Supprimer
-        </Button>
-      </div>
+      <Card title="Compteur borné (0 à 10)">
+        <Compteur />
+      </Card>
     </main>
   );
 }
