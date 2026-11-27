@@ -18,6 +18,7 @@ function App() {
     <main className="App">
       <h1>{nomApp}</h1>
       <p>{message} !</p>
+      <p>Il est {heure}</p>
       <p>Nous sommes le {date}.</p>
       <p>Vous avez {nbTaches} tâches à faire.</p>
     </main>
