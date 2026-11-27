@@ -1,26 +1,61 @@
+import Header from "./components/Header.jsx";
+import TaskItem from "./components/TaskItem.jsx";
+import Card from "./components/Card.jsx";
+import TaskList from "./components/TaskList.jsx";
+import Footer from "./components/Footer.jsx";
+import Button from "./components/Button.jsx";
+
 function App() {
-  const nomApp = "Taskflow";
-  const nbTaches = 3;
-  const date =  new Date().toLocaleDateString("fr-FR");
-  // Exercice 2.1: affiche heure et bonjouor avant 18h et bonsoir après 18h
-  const heure = new Date().getHours();
-  const message = heure < 18 ? "Bonjour" : "Bonsoir";
-  // Affichage carte de profil(photo, nom, filière)
-  const etudiant = {
-    nom: "Sedra",
-    filiere: "Sérvices Informatiques aux Organisations",
-    photo: "/photo.jpg",
-  };
-
-
+  const tasks = [
+    {
+      id: "1",
+      title: "Réviser le cours d’IHM",
+      priority: "haute",
+      done: false,
+    },
+    { id: "2", title: "Coder le TP React", priority: "normale", done: false },
+    { id: "3", title: "Rendre le rapport", priority: "basse", done: true },
+  ];
+  const remaining = tasks.filter((t) => !t.done).length;
 
   return (
-    <main className="App">
-      <h1>{nomApp}</h1>
-      <p>{message} !</p>
-      <p>Il est {heure}</p>
-      <p>Nous sommes le {date}.</p>
-      <p>Vous avez {nbTaches} tâches à faire.</p>
+    <main className="app">
+      <Header title="TaskFlow" subtitle="Organisez vos journées" />
+
+      <Card title="Mes tâches">
+        <TaskList tasks={tasks} />
+        <ul className="task-list">
+          <TaskItem
+            title={tasks[0].title}
+            priority={tasks[0].priority}
+            done={tasks[0].done}
+          />
+          <TaskItem
+            title={tasks[1].title}
+            priority={tasks[1].priority}
+            done={tasks[1].done}
+          />
+          <TaskItem
+            title={tasks[2].title}
+            priority={tasks[2].priority}
+            done={tasks[2].done}
+          />
+        </ul>
+      </Card>
+
+      <Footer remaining={remaining} />
+
+      <div style={{ display: "flex", gap: ".5rem" }}>
+        <Button variant="primary" onClick={() => alert("Ajouter")}>
+          Ajouter
+        </Button>
+        <Button variant="secondary" onClick={() => alert("Modifier")}>
+          Modifier
+        </Button>
+        <Button variant="danger" onClick={() => alert("Supprimer")}>
+          Supprimer
+        </Button>
+      </div>
     </main>
   );
 }
