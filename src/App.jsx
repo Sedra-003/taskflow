@@ -9,7 +9,8 @@ function App() {
   const etudiant = {
     nom: "Sedra",
     filiere: "Sérvices Informatiques aux Organisations",
-    photo: "alt="
+    photo: "/photo.jpg",
+  };
 
 
 
