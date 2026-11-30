@@ -6,6 +6,7 @@ import FilterBar from "./components/FilterBar.jsx";
 import Footer from "./components/Footer.jsx";
 import Button from "./components/Button.jsx";
 import Compteur from "./components/Compteur.jsx";
+import TaskForm from "./components/TaskForm.jsx";
 
 const INITIAL_TASKS = [
   { id: "1", title: "Réviser le cours d’IHM", priority: "haute", done: false },
@@ -24,6 +25,21 @@ function App() {
   function toggleTheme() {
     setTheme((t) => (t === "light" ? "dark" : "light"));
   }
+  // TP5
+  function addTask(title, priority, dueDate) {
+    const newTask = {
+      id: crypto.randomUUID(),
+      title,
+      priority,
+      dueDate,
+      done: false,
+    };
+    setTasks((prev) => [newTask, ...prev]);
+  }
+  function editTask(id, title) {
+    setTasks((prev) => prev.map((t) => (id ? { ...t, title } : t)));
+  }
+
   function toggleTask(id) {
     setTasks((prev) =>
       prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
@@ -67,6 +83,7 @@ function App() {
       </Button>
 
       <Card title="Mes tâches">
+        <TaskForm onAdd={addTask} />
         <FilterBar current={filter} onChange={setFilter} counts={counts} />
 
         <div style={{ marginBottom: "1rem" }}>
@@ -87,6 +104,7 @@ function App() {
           filter={filter}
           onToggle={toggleTask}
           onDelete={deleteTask}
+          onEdit={editTask}
         />
       </Card>
 
