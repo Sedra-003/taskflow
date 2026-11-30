@@ -7,24 +7,27 @@ import Footer from "./components/Footer.jsx";
 import Button from "./components/Button.jsx";
 import Compteur from "./components/Compteur.jsx";
 
+const INITIAL_TASKS = [
+  { id: "1", title: "Réviser le cours d’IHM", priority: "haute", done: false },
+  { id: "2", title: "Coder le TP React", priority: "normale", done: false },
+  { id: "3", title: "Rendre le rapport", priority: "basse", done: true },
+];
+
 function App() {
   const [theme, setTheme] = useState("light");
-
-  const tasks = [
-    {
-      id: "1",
-      title: "Réviser le cours d’IHM",
-      priority: "haute",
-      done: false,
-    },
-    { id: "2", title: "Coder le TP React", priority: "normale", done: false },
-    { id: "3", title: "Rendre le rapport", priority: "basse", done: true },
-  ];
-  const remaining = tasks.filter((t) => !t.done).length;
+  const [tasks, setTasks] = useState(INITIAL_TASKS);
 
   function toggleTheme() {
     setTheme((t) => (t === "light" ? "dark" : "light"));
   }
+
+  function toggleTask(id) {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
+    );
+  }
+
+  const remaining = tasks.filter((t) => !t.done).length;
 
   return (
     <main className={theme === "dark" ? "app dark" : "app"}>
@@ -38,12 +41,7 @@ function App() {
         <TaskList tasks={tasks} />
         <ul className="task-list">
           {tasks.map((t) => (
-            <TaskItem
-              key={t.id}
-              title={t.title}
-              priority={t.priority}
-              done={t.done}
-            />
+            <TaskItem key={t.id} task={t} onToggle={toggleTask} />
           ))}
         </ul>
       </Card>
