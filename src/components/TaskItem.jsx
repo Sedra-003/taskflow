@@ -12,6 +12,16 @@ function TaskItem({ task, onToggle }) {
       />
       <span className="task-title">{title}</span>
       <PriorityBadge level={priority} />
+      <input placeholder="notee" style={{ width: 90 }} />
+
+      <button
+        className="btn-icon"
+        onClick={() => onDelete(id)}
+        aria-label={`Supprimer « ${title} »`}
+        title="Supprimer"
+      >
+        ×
+      </button>
     </li>
   );
 }
